@@ -7,3 +7,56 @@ SELECT
 FROM applications
 GROUP BY "Utbildningsområde"
 ORDER BY antal_ansokningar DESC;
+
+-- 1b. Antal beviljade ansökningar per utbildningsområde
+
+-- 1d. Antal beviljade ansökningar per utbildningsnamn inom Data/IT
+
+SELECT
+    "Utbildningsnamn",
+    COUNT(*) AS antal_beviljade
+FROM applications
+WHERE "Beslut" = 'Beviljad'
+    AND "Utbildningsområde" = 'Data/IT'
+GROUP BY "Utbildningsnamn"
+ORDER BY antal_beviljade DESC;
+
+-- 1e. Antal avslagna ansökningar per utbildningsnamn inom Data/IT
+
+SELECT
+    "Utbildningsnamn",
+    COUNT(*) AS antal_avslag
+FROM applications
+WHERE "Beslut" = 'Avslag'
+    AND "Utbildningsområde" = 'Data/IT'
+GROUP BY "Utbildningsnamn"
+ORDER BY antal_avslag DESC;
+
+-- 1f. Antal beviljade ansökningar per utbildningsanordnare
+-- och utbildningsnamn inom Data/IT
+
+-- 1g. Topp 5 län efter antal beviljade ansökningar
+
+SELECT
+    "Län",
+    COUNT(*) AS antal_beviljade
+FROM applications
+WHERE "Beslut" = 'Beviljad'
+    AND "Län" != 'Flera kommuner'
+GROUP BY "Län"
+ORDER BY antal_beviljade DESC
+LIMIT 5;
+
+-- 1h. Andel distans och bundna utbildningar
+-- inom respektive utbildningsområde
+
+-- 1i. Antal utbildningar som innehåller ordet AI
+
+SELECT
+    COUNT(*) AS antal_ai_utbildningar
+FROM applications
+WHERE regexp_matches(
+    "Utbildningsnamn",
+    '\bAI\b',
+    'i'
+);
