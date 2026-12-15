@@ -1,3 +1,5 @@
+https://drive.google.com/file/d/1oGpm7ZQokhm9Fx7kBhHswntPNfOkIlG-/view?usp=sharing
+
 # The Skool - MYH Data Abnalysis 2025
 
 ## Introduktion
